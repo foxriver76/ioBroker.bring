@@ -46,7 +46,7 @@
   },
   "main": "main.js",
   "scripts": {
-    "test:unit": "mocha test/unitAdapter --exit",
+    "test:unit": "mocha test/unitAdapter test/tokenExpiration --exit",
     "test:package": "mocha test/packageFiles --exit",
     "test:integration": "mocha test/integrationAdapter --exit",
     "test": "mocha --exit",
