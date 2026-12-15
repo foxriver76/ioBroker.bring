@@ -312,7 +312,7 @@ async function pollAllLists() {
         adapter.setStateChanged(`info.connection`, false, true);
         adapter.log.warn(`Error polling all lists: ${e.message}`);
         // Check if Access token no longer valid
-        if (e.message.includes(`JWT access token is not valid`)) {
+        if (/JWT access token is not valid|Invalid access token/i.test(e.message)) {
             tryLogin();
         }
     }
