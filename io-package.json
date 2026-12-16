@@ -2,6 +2,11 @@
   "common": {
     "name": "bring",
     "version": "1.9.1",
+    "tier": 2,
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
     "news": {
       "1.9.1": {
         "en": "fixed issue on token expiration",
@@ -113,7 +118,6 @@
     "authors": [
       "Moritz Heusinger <moritz.heusinger@gmail.com>"
     ],
-    "license": "MIT",
     "platform": "Javascript/Node.js",
     "mode": "daemon",
     "icon": "bring.png",
