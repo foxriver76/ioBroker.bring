@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "bring",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "tier": 2,
     "licenseInformation": {
       "license": "MIT",
