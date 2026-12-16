@@ -8,19 +8,6 @@
       "type": "free"
     },
     "news": {
-      "1.9.2": {
-        "en": "fix token expiration detection",
-        "de": "Fix Token-Ablauferkennung",
-        "ru": "исправить обнаружение истечения срока действия токена",
-        "pt": "fixar a expiração do token",
-        "nl": "detectie van de vervaldatum van tokens repareren",
-        "fr": "corriger l'expiration des jetons",
-        "it": "fissa la scadenza del token",
-        "es": "corregir la caducidad de un token",
-        "pl": "naprawić wykrywanie wygaśnięcia tokena",
-        "uk": "виправлено виявлення терміну дії токена",
-        "zh-cn": "修复代币过期检测"
-      },
       "1.9.1": {
         "en": "fixed issue on token expiration",
         "de": "feste ausgabe von token-experimenten",
