@@ -1,13 +1,26 @@
 {
   "common": {
     "name": "bring",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "tier": 2,
     "licenseInformation": {
       "license": "MIT",
       "type": "free"
     },
     "news": {
+      "1.9.2": {
+        "en": "fix token expiration detection",
+        "de": "Fix Token-Ablauferkennung",
+        "ru": "исправить обнаружение истечения срока действия токена",
+        "pt": "fixar a expiração do token",
+        "nl": "detectie van de vervaldatum van tokens repareren",
+        "fr": "corriger l'expiration des jetons",
+        "it": "fissa la scadenza del token",
+        "es": "corregir la caducidad de un token",
+        "pl": "naprawić wykrywanie wygaśnięcia tokena",
+        "uk": "виправлено виявлення терміну дії токена",
+        "zh-cn": "修复代币过期检测"
+      },
       "1.9.1": {
         "en": "fixed issue on token expiration",
         "de": "feste ausgabe von token-experimenten",
@@ -84,18 +97,6 @@
         "es": "implementó una corrección menor para el reconocimiento de objetos `traducidos`",
         "pl": "zaimplementowano drobną poprawkę do potwierdzania `przetłumaczonych` obiektów",
         "zh-cn": "为确认“翻译”对象实现了一个小修复"
-      },
-      "1.8.0": {
-        "en": "introduced new states for `save/remove/movetoRecentContent` which translates the article before passing it to the API (closes #149)",
-        "de": "neue Zustände für `save/remove/movetoRecentContent` eingeführt, die den Artikel übersetzt, bevor er an die API übergeben wird (schließt #149)",
-        "ru": "введены новые состояния для `save/remove/movetoRecentContent`, которые переводят статью перед ее передачей в API (закрывается #149)",
-        "pt": "introduziu novos estados para `save/remove/movetoRecentContent` que traduz o artigo antes de passá-lo para a API (fecha #149)",
-        "nl": "nieuwe statussen geïntroduceerd voor `save/remove/movetoRecentContent` die het artikel vertaalt voordat het wordt doorgegeven aan de API (sluit #149)",
-        "fr": "introduit de nouveaux états pour `save/remove/movetoRecentContent` qui traduit l'article avant de le transmettre à l'API (ferme #149)",
-        "it": "introdotto nuovi stati per `save/remove/movetoRecentContent` che traduce l'articolo prima di passarlo all'API (chiude il n. 149)",
-        "es": "introdujo nuevos estados para `save/remove/movetoRecentContent` que traduce el artículo antes de pasarlo a la API (cierra #149)",
-        "pl": "wprowadzono nowe stany dla `save/remove/movetoRecentContent`, które tłumaczą artykuł przed przekazaniem go do API (zamyka #149)",
-        "zh-cn": "为 `save/remove/movetoRecentContent` 引入了新状态，它在将文章传递给 API 之前翻译文章（关闭 #149）"
       }
     },
     "title": "Bring!",
