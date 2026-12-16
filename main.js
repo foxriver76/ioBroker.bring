@@ -6,7 +6,7 @@
 
 const utils = require(`@iobroker/adapter-core`);
 const crypto = require(`./lib/crypto`);
-const Bring = require(`bring-shopping`);
+const { BringApi, BringError } = require(`bring-shopping`);
 const tableify = require(`tableify`);
 const i18nHelper = require(`./lib/i18nHelper`);
 const { getStaticObjects } = require(`./lib/utils`);
@@ -14,7 +14,7 @@ let adapter;
 
 let mail;
 let password;
-/** @type {Bring} */
+/** @type {BringApi} */
 let bring;
 const polling = {};
 const listLang = {};
@@ -64,14 +64,14 @@ function startAdapter(options) {
                 mail = crypto.decrypt(`Zgfr56gFe87jJOM`, adapter.config.mail);
             }
 
-            lang = obj && obj.common && obj.common.language ? obj.common.language : `en`;
+            lang = obj?.common?.language ? obj.common.language : `en`;
         } catch {
             lang = `en`;
             password = crypto.decrypt(`Zgfr56gFe87jJOM`, adapter.config.password);
             mail = crypto.decrypt(`Zgfr56gFe87jJOM`, adapter.config.mail);
         }
 
-        main();
+        void main();
     });
 
     adapter.on(`stateChange`, async (id, state) => {
@@ -113,7 +113,7 @@ function startAdapter(options) {
                     clearTimeout(polling[listId]);
                 }
                 polling[listId] = null;
-            }, 1000);
+            }, 1_000);
         }
     });
 
@@ -123,7 +123,7 @@ function startAdapter(options) {
 async function main() {
     adapter.subscribeStates(`*`);
 
-    bring = new Bring({
+    bring = new BringApi({
         mail: mail,
         password: password
     });
@@ -150,7 +150,7 @@ async function main() {
     }
 
     // Start polling, this goes endless
-    pollAllLists();
+    void pollAllLists();
 }
 
 /**
@@ -312,8 +312,9 @@ async function pollAllLists() {
         adapter.setStateChanged(`info.connection`, false, true);
         adapter.log.warn(`Error polling all lists: ${e.message}`);
         // Check if Access token no longer valid
-        if (e.message.includes(`JWT access token is not valid`)) {
-            tryLogin();
+        if (e instanceof BringError && e.status === 401) {
+            adapter.log.warn(`JWT access token is not valid, trying to login again...`);
+            void tryLogin();
         }
     }
 
@@ -332,7 +333,6 @@ async function tryLogin() {
         if (loginTimeout) {
             clearTimeout(loginTimeout);
         }
-        return Promise.resolve();
     } catch (e) {
         adapter.log.warn(`Error on login: ${e.message}`);
         adapter.log.info(`[LOGIN] Reconnection in 30 seconds`);
