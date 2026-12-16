@@ -73,21 +73,16 @@ jobs:
       startsWith(github.ref, 'refs/tags/v')
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - uses: ioBroker/testing-action-deploy@v1
         with:
-          node-version-file: '.nvmrc'
-
-      - name: Install package
-        run: npm ci
-
-      - name: Publish package to npm
-        run: |
-          npm config set //registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}
-          npm whoami
-          npm publish
+          node-version: '24'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
   # Dummy job for skipped builds - without this, GitHub reports the build as failed
   skip-ci:
