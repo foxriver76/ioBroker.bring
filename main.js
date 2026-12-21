@@ -312,7 +312,8 @@ async function pollAllLists() {
         adapter.setStateChanged(`info.connection`, false, true);
         adapter.log.warn(`Error polling all lists: ${e.message}`);
         // Check if Access token no longer valid
-        if (e instanceof BringError && e.status === 401) {
+        // For an expired token, the API sends HTTP 401 with its own errorcode 201, which BringError exposes as status
+        if (e instanceof BringError && (e.status === 401 || e.status === 201)) {
             adapter.log.warn(`JWT access token is not valid, trying to login again...`);
             void tryLogin();
         }
