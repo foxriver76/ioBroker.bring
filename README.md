@@ -139,6 +139,10 @@ For every shopping list a channel with the following states will be created:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+* (@foxriver76) fix token expiration detection
+
 ### 1.9.3 (2026-12-16)
 * (@foxriver76) fix token expiration detection
 

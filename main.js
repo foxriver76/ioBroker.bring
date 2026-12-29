@@ -22,6 +22,7 @@ let loginTimeout;
 let lang;
 let dict = {};
 let invertedDict = {};
+const JWT_INVALID_MESSAGE = 'Invalid access token';
 
 function startAdapter(options) {
     options = options || {};
@@ -312,7 +313,7 @@ async function pollAllLists() {
         adapter.setStateChanged(`info.connection`, false, true);
         adapter.log.warn(`Error polling all lists: ${e.message}`);
         // Check if Access token no longer valid
-        if (e instanceof BringError && e.status === 401) {
+        if (e instanceof BringError && e.message === JWT_INVALID_MESSAGE) {
             adapter.log.warn(`JWT access token is not valid, trying to login again...`);
             void tryLogin();
         }
