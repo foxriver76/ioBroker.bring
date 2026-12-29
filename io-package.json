@@ -1,13 +1,26 @@
 {
   "common": {
     "name": "bring",
-    "version": "1.9.3",
+    "version": "1.9.4",
     "tier": 2,
     "licenseInformation": {
       "license": "MIT",
       "type": "free"
     },
     "news": {
+      "1.9.4": {
+        "en": "fix token expiration detection",
+        "de": "Fix Token-Ablauferkennung",
+        "ru": "исправить обнаружение истечения срока действия токена",
+        "pt": "fixar a expiração do token",
+        "nl": "detectie van de vervaldatum van tokens repareren",
+        "fr": "corriger l'expiration des jetons",
+        "it": "fissa la scadenza del token",
+        "es": "corregir la caducidad de un token",
+        "pl": "naprawić wykrywanie wygaśnięcia tokena",
+        "uk": "виправлено виявлення терміну дії токена",
+        "zh-cn": "修复代币过期检测"
+      },
       "1.9.3": {
         "en": "fix token expiration detection",
         "de": "Fix Token-Ablauferkennung",
@@ -85,18 +98,6 @@
         "pl": "nie dochodzi do rozbicia nieprawidłowego zestawu nieważnych. Głosowanie państwowe (zawiera #211)",
         "uk": "не збиток на недійсний набір Державні дзвінки (заклади No211)",
         "zh-cn": "未对所制造的无效事故 国家呼吁(第211号)"
-      },
-      "1.8.1": {
-        "en": "implemented a minor fix for acknowledgment of `translated` objects",
-        "de": "implementierte eine kleine Korrektur für die Bestätigung von \"übersetzten\" Objekten",
-        "ru": "реализовано небольшое исправление для подтверждения «переведенных» объектов",
-        "pt": "implementou uma pequena correção para reconhecimento de objetos `translated`",
-        "nl": "een kleine oplossing geïmplementeerd voor de bevestiging van `vertaalde` objecten",
-        "fr": "implémenté un correctif mineur pour la reconnaissance des objets \"traduits\"",
-        "it": "implementato una correzione minore per il riconoscimento di oggetti `tradotti`",
-        "es": "implementó una corrección menor para el reconocimiento de objetos `traducidos`",
-        "pl": "zaimplementowano drobną poprawkę do potwierdzania `przetłumaczonych` obiektów",
-        "zh-cn": "为确认“翻译”对象实现了一个小修复"
       }
     },
     "title": "Bring!",
