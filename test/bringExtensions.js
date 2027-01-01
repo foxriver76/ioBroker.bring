@@ -61,7 +61,10 @@ function mockImage({ previous = null, onPut = null } = {}) {
     };
 }
 
-describe('Bring! JSON, special items and image upload', () => {
+describe('Bring! JSON, special items and image upload', function () {
+    // the upload tests run the verification retries (up to 9 x 450 ms), more than the mocha default of 2 s
+    this.timeout(15000);
+
     after(() => {
         fs.rmSync(dir, { recursive: true, force: true });
         if (oldBase === undefined) delete process.env.IOBROKER_BRING_IMAGE_BASE_DIR;
